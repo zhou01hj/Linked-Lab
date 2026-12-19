@@ -1,0 +1,16 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "智能宿舍规则编排与联动演练"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "联动实验室：用规则驱动物联网设备"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "联动实验室"
+    }
+  ]
+}
