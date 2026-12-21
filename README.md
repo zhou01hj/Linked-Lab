@@ -7,7 +7,7 @@
 **选题：** 主题三 联动实验室  
 **团队：** 周红杰（20230313131，[@zhou01hj](https://github.com/zhou01hj)）、韩瑾（20230313137，[@hanjin0410](https://github.com/hanjin0410)）  
 **联系人/仓库维护：** 周红杰（GitHub：zhou01hj）  
-**GitHub 仓库：** https://github.com/zhou01hj/linked-lab-harmony
+**GitHub 仓库：** https://github.com/zhou01hj/Linked-Lab
 
 > 目标：在 Mock 环境里调整温度、湿度、光照，让 4 条以上规则按明确优先级联动 5 类设备，并留下可展开、可追溯的执行日志；规则、环境、设备和日志通过本地 RDB 持久化。
 
@@ -69,13 +69,13 @@
 - ArkTS / ArkUI
 - 可选：DevEco 内置 Previewer；要运行 HAP 需在 DevEco 中配置自动签名并使用模拟器或真机
 
-> `hvigorw` 对项目路径有校验：请将仓库放在只含 ASCII 字符的路径下（例如 `E:\linked-lab-harmony`）。当前工作区路径含中文时，构建命令会报 `Invalid project path`。
+> `hvigorw` 对项目路径有校验：请将仓库放在只含 ASCII 字符的路径下（例如 `E:\Linked-Lab`）。当前工作区路径含中文时，构建命令会报 `Invalid project path`。
 
 ### 在 DevEco Studio 中运行
 
 1. 克隆仓库到 ASCII 路径，例如：
    ```bash
-   git clone https://github.com/zhou01hj/linked-lab-harmony.git E:\linked-lab-harmony
+   git clone https://github.com/zhou01hj/Linked-Lab.git E:\Linked-Lab
    ```
 2. 用 DevEco Studio 打开该目录，等待 Sync 完成。
 3. 如需在模拟器/真机运行，在 **File > Project Structure > Signing Configs** 配置调试签名，或使用 DevEco 的自动签名。
@@ -186,7 +186,7 @@ CREATE TABLE IF NOT EXISTS lab_state (
 - 周红杰个人报告：`reports/鸿蒙高级应用开发工程师认证-20230313131-周红杰-期末大作业报告.docx`
 - 韩瑾个人报告：`reports/鸿蒙高级应用开发工程师认证-20230313137-韩瑾-期末大作业报告.docx`
 - 软件需求说明书：`docs/软件需求说明书.docx`
-- 项目 GitHub 仓库：https://github.com/zhou01hj/linked-lab-harmony
+- 项目 GitHub 仓库：https://github.com/zhou01hj/Linked-Lab
 
 ## 已知限制
 
