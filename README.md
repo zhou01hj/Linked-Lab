@@ -11,7 +11,7 @@
 
 > 目标：在 Mock 环境里调整温度、湿度、光照，让 4 条以上规则按明确优先级联动 5 类设备，并留下可展开、可追溯的执行日志；规则、环境、设备和日志通过本地 RDB 持久化。
 
-![应用总览](screenshots/01-dashboard.jpg)
+![应用总览](screenshots/01-overview-initial.png)
 
 ## 功能
 
@@ -27,23 +27,27 @@
 
 ## 截图
 
-| 规则冲突预判 | 调整优先级 |
+| 规则冲突预判 | 优先级调整（P3） |
 |---|---|
-| ![Rules conflict](screenshots/02-rules-conflict.jpg) | ![Priority](screenshots/03-rule-editor.jpg) |
+| ![Rules conflict](screenshots/02-rules-conflict.png) | ![Priority](screenshots/05-edit-priority-p3.png) |
 
 | 场景演练 | 执行日志详情 |
 |---|---|
-| ![Scenes](screenshots/06-scenes.jpg) | ![Log details](screenshots/10-log-actions.jpg) |
+| ![Scenes](screenshots/12-simulation-env-scenes.png) | ![Log details](screenshots/16-logs-actions-overridden.png) |
 
 | 新增自定义规则（P1、双条件、灯光动作） | 日志中的自定义规则 |
 |---|---|
-| ![Custom rule](screenshots/14-custom-rule-saved.jpg) | ![Custom log](screenshots/16-custom-rule-log.jpg) |
+| ![Custom rule](screenshots/09-add-rule-p1-two-conditions-light.png) | ![Custom log](screenshots/15-logs-expanded.png) |
 
 | 删除确认 | 两个场景后的日志 |
 |---|---|
-| ![Delete dialog](screenshots/17-delete-dialog.jpg) | ![Two logs](screenshots/20-two-logs.jpg) |
+| ![Delete dialog](screenshots/18-delete-confirm.png) | ![Two logs](screenshots/22-logs-two-records.png) |
 
-完整截图共 20 张，见 [`screenshots/`](screenshots/)：初次总览、规则冲突、规则编辑、优先级下拉、调整后的规则、场景页、执行后的总览、日志列表/详情、日志动作、新增规则、新增后列表，以及自定义规则编辑/保存、包含新规则的场景预判、新规则执行日志、删除确认、删除后的规则列表、夜晚场景结果和双日志记录。
+| 重启后规则与统计恢复 | 重启后执行日志仍在 |
+|---|---|
+| ![Restart rules and stats](screenshots/23-restart-rules-stats.png) | ![Restart logs](screenshots/24-restart-logs.png) |
+
+完整截图共 27 张（其中第 16/17 张为同一张图），见 [`screenshots/`](screenshots/) 及其[文件与操作标题对应表](screenshots/README.md)。截图来自项目最终版本的真实运行环境，覆盖初始总览、规则冲突、优先级调整、自定义规则、场景演练、日志展开、删除、夜晚/清晨场景、重启恢复和清空日志；保留了模拟器边框与控制栏，未做裁剪。
 
 ## 演示视频
 
@@ -58,7 +62,7 @@
 5. 展开日志，验证「新联动规则」的条件、执行顺序和“灯光·电源 = 开启（已执行）”。
 6. 删除该规则并确认，规则数回到 4；再执行“夜晚回南”，得到 3 条规则触发、8 个动作；日志页显示 2/24 条记录。
 
-受本机虚拟化条件限制，未使用模拟器或真机录屏，详见“验证说明”。
+受本机虚拟化条件限制，视频仍是 DevEco Previewer 渲染帧录制；真实运行环境的截图证据另见 `screenshots/`，其中第 23/24 张覆盖“结束进程重开后数据仍在”，第 26/27 张覆盖清空日志确认与空状态。详见“验证说明”。
 
 ## 运行方法
 
@@ -133,9 +137,9 @@ CREATE TABLE IF NOT EXISTS lab_state (
 
 每次业务操作提交时，`LabState` 被整体序列化为 JSON 并用 `INSERT OR REPLACE` 写入 `id = 1` 的行。启动时 `LabRepository.loadRaw()` 取回字符串，`restoreState()` 完成版本检查、规则校验、环境/设备范围校验、日志过滤和损坏回退。
 
-**已验证的范围：** 序列化/反序列化、规则 CRUD、日志截断、异常 JSON 回退、非法规则丢弃等由本地单元测试覆盖；RDB API 使用 `@kit.ArkData` 的 `relationalStore`。
+**已验证的范围：** 序列化/反序列化、规则 CRUD、日志截断、异常 JSON 回退、非法规则丢弃等由本地单元测试覆盖；RDB API 使用 `@kit.ArkData` 的 `relationalStore`。项目提供的真实运行截图 [`23-restart-rules-stats.png`](screenshots/23-restart-rules-stats.png) 和 [`24-restart-logs.png`](screenshots/24-restart-logs.png) 显示结束进程重开后规则、演练统计和 2/24 条日志仍在，日志页状态为“已从本地数据库恢复”。
 
-**未在当前主机验证的范围：** 当前 Windows 主机未启用 Hyper-V，无法启动 HarmonyOS 模拟器；DevEco Previewer 的 RDB 是 Mock 实现，不能代表真实进程重启恢复。因此“结束 HAP 进程 → 重新打开 → 读取同一数据库”的端到端验证需要在启用虚拟化的 Windows/macOS、真机或已配置的模拟器上补做。这不是界面或规则逻辑问题，而是验证环境限制。
+**本机验证边界：** 当前 Windows 主机未启用 Hyper-V，无法启动 HarmonyOS 模拟器；DevEco Previewer 的 RDB 是 Mock 实现，因此本机的 Previewer 演示不能作为真实 SQLite 重启证明。上述重启恢复证据来自项目成员在可运行环境补充的真实运行截图；本机自动化环境尚未独立复现“结束 HAP 进程 → 重新打开 → 读取同一数据库”的步骤。
 
 ## 测试
 
@@ -166,11 +170,11 @@ CREATE TABLE IF NOT EXISTS lab_state (
 │   └── src/ohosTest/                 # 预留设备测试模块
 ├── docs/
 │   ├── 软件需求说明书.docx / .md
-│   ├── images/                       # 架构图、流程图、测试与预览截图
+│   ├── images/                       # 架构图、流程图、测试结果与报告合成图
 │   └── test-results.txt
 ├── reports/                          # 两位成员的个人报告（Word）
-├── screenshots/                      # 运行截图
-├── recordings/linked-lab-demo.mp4    # 演示录屏
+├── screenshots/                      # 27 张真实运行截图（含重启恢复）
+├── recordings/linked-lab-demo.mp4    # Previewer 渲染帧演示录屏
 └── README.md
 ```
 
@@ -190,8 +194,8 @@ CREATE TABLE IF NOT EXISTS lab_state (
 
 ## 已知限制
 
-1. 当前主机无法启动模拟器（Hyper-V 未启用）；界面证据来自 DevEco Previewer。
-2. Previewer 中 `relationalStore` 为 Mock，真实 RDB 重启恢复需在设备/模拟器补测。
+1. 本机自动化主机无法启动模拟器（Hyper-V 未启用）；视频仍来自 DevEco Previewer，真实运行截图见 `screenshots/`。
+2. Previewer 中 `relationalStore` 为 Mock；`screenshots/23-restart-rules-stats.png`、`24-restart-logs.png` 提供了真实运行环境的重启恢复截图，但本机仍未独立复验。
 3. 规则编辑器目前面向每条规则 1–2 个条件和 1–4 个动作；不支持任意布尔表达式（OR/NOT）。
 4. 规则优先级固定为 1–5，同优先级由创建时间裁决；这是显式设计选择，不是随机结果。
 
