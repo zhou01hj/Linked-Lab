@@ -7,7 +7,8 @@
 **选题：** 主题三 联动实验室  
 **团队：** 周红杰（20230313131，[@zhou01hj](https://github.com/zhou01hj)）、韩瑾（20230313137，[@hanjin0410](https://github.com/hanjin0410)）  
 **联系人/仓库维护：** 周红杰（GitHub：zhou01hj）  
-**GitHub 仓库：** https://github.com/zhou01hj/Linked-Lab
+**GitHub 仓库：** https://github.com/zhou01hj/Linked-Lab  
+**软件需求说明书：** [Word 版](软件需求说明书.docx) · [Markdown 版](docs/软件需求说明书.md)
 
 > 目标：在 Mock 环境里调整温度、湿度、光照，让 4 条以上规则按明确优先级联动 5 类设备，并留下可展开、可追溯的执行日志；规则、环境、设备和日志通过本地 RDB 持久化。
 
@@ -113,7 +114,7 @@ hvigorw --mode module -p module=entry@default -p product=default test --no-daemo
 
 ![Architecture](docs/images/architecture-zhou.png)
 
-分层说明、模块表、数据模型、接口签名和数据流见 [`docs/软件需求说明书.md`](docs/软件需求说明书.md)（亦提供 Word 版 [`docs/软件需求说明书.docx`](docs/软件需求说明书.docx)）。
+分层说明、模块表、数据模型、接口签名和数据流见 [`docs/软件需求说明书.md`](docs/软件需求说明书.md)，Word 版 [`软件需求说明书.docx`](软件需求说明书.docx) 位于仓库根目录。
 
 核心模块：
 
@@ -169,12 +170,13 @@ CREATE TABLE IF NOT EXISTS lab_state (
 │   ├── src/test/                     # 16 条本地单元测试
 │   └── src/ohosTest/                 # 预留设备测试模块
 ├── docs/
-│   ├── 软件需求说明书.docx / .md
+│   ├── 软件需求说明书.md
 │   ├── images/                       # 架构图、流程图、测试结果与报告合成图
 │   └── test-results.txt
 ├── reports/                          # 两位成员的个人报告（Word）
 ├── screenshots/                      # 27 张真实运行截图（含重启恢复）
 ├── recordings/linked-lab-demo.mp4    # Previewer 渲染帧演示录屏
+├── 软件需求说明书.docx                # Word 版软件需求说明书（根目录）
 └── README.md
 ```
 
@@ -189,7 +191,7 @@ CREATE TABLE IF NOT EXISTS lab_state (
 
 - 周红杰个人报告：`reports/鸿蒙高级应用开发工程师认证-20230313131-周红杰-期末大作业报告.docx`
 - 韩瑾个人报告：`reports/鸿蒙高级应用开发工程师认证-20230313137-韩瑾-期末大作业报告.docx`
-- 软件需求说明书：`docs/软件需求说明书.docx`
+- 软件需求说明书：[`软件需求说明书.docx`](软件需求说明书.docx)（另见 [`docs/软件需求说明书.md`](docs/软件需求说明书.md)）
 - 项目 GitHub 仓库：https://github.com/zhou01hj/Linked-Lab
 
 ## 已知限制
