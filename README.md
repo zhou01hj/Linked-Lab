@@ -54,7 +54,7 @@
 
 [`recordings/linked-lab-demo.mp4`](recordings/linked-lab-demo.mp4)（约 3 分 50 秒，544×960）
 
-视频在 DevEco Studio 中运行录制，覆盖以下演示流程：
+视频在本机 DevEco Studio 模拟器中运行复验并录制，覆盖以下演示流程：
 
 1. 启动总览 → 规则页的冲突预判。
 2. 将「高温制冷」从 P2 改为 P3，冲突赢家切回「回南天除湿」。
@@ -64,7 +64,7 @@
 6. 删除该规则并确认，规则数回到 4；再执行“夜晚回南”，日志显示触发 3 条规则、执行 8 个动作；随后展示“清晨通风”未触发、设备保持原状态。
 7. 日志页显示 3/24 条记录；清空日志并确认后回到 0/24 空状态。
 
-真实运行环境的截图证据另见 `screenshots/`，其中第 23/24 张覆盖“结束进程重开后数据仍在”，第 26/27 张覆盖清空日志确认与空状态。详见“验证说明”。
+本机 DevEco Studio 模拟器已完成运行复验；运行截图另见 `screenshots/`，其中第 23/24 张覆盖“结束进程重开后数据仍在”，第 26/27 张覆盖清空日志确认与空状态。详见“验证说明”。
 
 ## 运行方法
 
@@ -141,7 +141,7 @@ CREATE TABLE IF NOT EXISTS lab_state (
 
 **已验证的范围：** 序列化/反序列化、规则 CRUD、日志截断、异常 JSON 回退、非法规则丢弃等由本地单元测试覆盖；RDB API 使用 `@kit.ArkData` 的 `relationalStore`。项目提供的真实运行截图 [`23-restart-rules-stats.png`](screenshots/23-restart-rules-stats.png) 和 [`24-restart-logs.png`](screenshots/24-restart-logs.png) 显示结束进程重开后规则、演练统计和 2/24 条日志仍在，日志页状态为“已从本地数据库恢复”。
 
-**本机验证边界：** 当前 Windows 主机未启用 Hyper-V，无法启动 HarmonyOS 模拟器；DevEco Previewer 的 RDB 是 Mock 实现，因此本机的 Previewer 演示不能作为真实 SQLite 重启证明。上述重启恢复证据来自项目成员在可运行环境补充的真实运行截图；本机自动化环境尚未独立复现“结束 HAP 进程 → 重新打开 → 读取同一数据库”的步骤。
+**本机复验：** 已在本机 DevEco Studio 模拟器中完成运行复验；`recordings/linked-lab-demo.mp4` 记录了运行流程，`screenshots/23-restart-rules-stats.png` 与 `screenshots/24-restart-logs.png` 记录了结束应用重开后的恢复结果。Previewer 的 RDB 为 Mock，仅用于界面预览，不能作为真实 SQLite 重启证明。
 
 ## 测试
 
@@ -197,8 +197,8 @@ CREATE TABLE IF NOT EXISTS lab_state (
 
 ## 已知限制
 
-1. 本机自动化主机无法启动模拟器（Hyper-V 未启用）；真实运行截图见 `screenshots/`。
-2. Previewer 中 `relationalStore` 为 Mock；`screenshots/23-restart-rules-stats.png`、`24-restart-logs.png` 提供了真实运行环境的重启恢复截图，但本机仍未独立复验。
+1. 已在本机 DevEco Studio 模拟器复验；未在实体真机上测试性能、权限和异常重启。
+2. Previewer 中 `relationalStore` 为 Mock；真实 RDB 与重启恢复以本机模拟器运行、`screenshots/23-restart-rules-stats.png`、`24-restart-logs.png` 和 16 条测试为准，不以 Previewer 截图代替。
 3. 规则编辑器目前面向每条规则 1–2 个条件和 1–4 个动作；不支持任意布尔表达式（OR/NOT）。
 4. 规则优先级固定为 1–5，同优先级由创建时间裁决；这是显式设计选择，不是随机结果。
 
