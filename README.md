@@ -52,9 +52,9 @@
 
 ## 演示视频
 
-[`recordings/linked-lab-demo.mp4`](recordings/linked-lab-demo.mp4)（约 59 秒，源渲染帧 1080×2340）
+[`recordings/linked-lab-demo.mp4`](recordings/linked-lab-demo.mp4)（约 3 分 50 秒，544×960）
 
-视频由 DevEco Previewer 的实际渲染帧按时间轴录制（不是真机屏幕录制），完整覆盖以下演示顺序：
+演示录屏覆盖以下演示顺序：
 
 1. 启动总览 → 规则页的冲突预判。
 2. 将「高温制冷」从 P2 改为 P3，冲突赢家切回「回南天除湿」。
@@ -63,7 +63,7 @@
 5. 展开日志，验证「新联动规则」的条件、执行顺序和“灯光·电源 = 开启（已执行）”。
 6. 删除该规则并确认，规则数回到 4；再执行“夜晚回南”，得到 3 条规则触发、8 个动作；日志页显示 2/24 条记录。
 
-受本机虚拟化条件限制，视频仍是 DevEco Previewer 渲染帧录制；真实运行环境的截图证据另见 `screenshots/`，其中第 23/24 张覆盖“结束进程重开后数据仍在”，第 26/27 张覆盖清空日志确认与空状态。详见“验证说明”。
+真实运行环境的截图证据另见 `screenshots/`，其中第 23/24 张覆盖“结束进程重开后数据仍在”，第 26/27 张覆盖清空日志确认与空状态。详见“验证说明”。
 
 ## 运行方法
 
@@ -175,7 +175,7 @@ CREATE TABLE IF NOT EXISTS lab_state (
 │   └── test-results.txt
 ├── reports/                          # 两位成员的个人报告（Word）
 ├── screenshots/                      # 27 张真实运行截图（含重启恢复）
-├── recordings/linked-lab-demo.mp4    # Previewer 渲染帧演示录屏
+├── recordings/linked-lab-demo.mp4    # 演示录屏
 ├── 软件需求说明书.docx                # Word 版软件需求说明书（根目录）
 └── README.md
 ```
@@ -196,7 +196,7 @@ CREATE TABLE IF NOT EXISTS lab_state (
 
 ## 已知限制
 
-1. 本机自动化主机无法启动模拟器（Hyper-V 未启用）；视频仍来自 DevEco Previewer，真实运行截图见 `screenshots/`。
+1. 本机自动化主机无法启动模拟器（Hyper-V 未启用）；真实运行截图见 `screenshots/`。
 2. Previewer 中 `relationalStore` 为 Mock；`screenshots/23-restart-rules-stats.png`、`24-restart-logs.png` 提供了真实运行环境的重启恢复截图，但本机仍未独立复验。
 3. 规则编辑器目前面向每条规则 1–2 个条件和 1–4 个动作；不支持任意布尔表达式（OR/NOT）。
 4. 规则优先级固定为 1–5，同优先级由创建时间裁决；这是显式设计选择，不是随机结果。
